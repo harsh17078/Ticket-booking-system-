@@ -1,6 +1,7 @@
 import { Booking, Event } from '@prisma/client';
 import { prisma } from '../../db/prisma';
 import { AppError } from '../../errors/AppError';
+import { roundCurrency } from '../../utils/currency';
 
 export type BookingWithEvent = Booking & { event: Event };
 
@@ -61,7 +62,7 @@ export class PrismaBookingsRepository implements IBookingsRepository {
         );
       }
 
-      const totalPrice = Math.round(event.ticketPrice * params.tickets * 100) / 100;
+      const totalPrice = roundCurrency(event.ticketPrice * params.tickets);
 
       return tx.booking.create({
         data: {

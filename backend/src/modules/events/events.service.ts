@@ -1,5 +1,6 @@
 import { Event } from '@prisma/client';
 import { AppError } from '../../errors/AppError';
+import { roundCurrency } from '../../utils/currency';
 import { IEventsRepository } from './events.repository';
 import { CreateEventInput, SearchEventQuery, UpdateEventInput } from './events.schema';
 
@@ -18,7 +19,7 @@ export class EventsService {
       venue: input.venue,
       category: input.category,
       dateTime: new Date(input.dateTime),
-      ticketPrice: Math.round(input.ticketPrice * 100) / 100,
+      ticketPrice: roundCurrency(input.ticketPrice),
       totalSeats: input.seatsAvailable,
       seatsAvailable: input.seatsAvailable
     });
@@ -95,7 +96,7 @@ export class EventsService {
       ...(input.category !== undefined ? { category: input.category } : {}),
       ...(input.dateTime !== undefined ? { dateTime: new Date(input.dateTime) } : {}),
       ...(input.ticketPrice !== undefined
-        ? { ticketPrice: Math.round(input.ticketPrice * 100) / 100 }
+        ? { ticketPrice: roundCurrency(input.ticketPrice) }
         : {}),
       totalSeats,
       seatsAvailable
