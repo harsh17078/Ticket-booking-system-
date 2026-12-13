@@ -102,13 +102,25 @@ All 6 test suites (31 unit and integration tests) pass with **92.30% statement/l
 
 ## My AI Usage
 
-- **AI Tool Used:** Antigravity IDE coding agent.
-- **How It Was Used:**
-  - Scaffolded the TypeScript Express + Prisma + Vitest backend and React + Tailwind CSS frontend structure.
-  - Followed a strict Red-Green-Refactor workflow: generating failing unit/integration tests first, verifying test failures, implementing minimal passing code, and refactoring shared helpers (`roundCurrency`) into separate commits with `Co-authored-by` trailers.
-  - Drafted OpenAPI specification, GitHub Actions CI workflow, and documentation structure.
-- **Human Review, Adjustments & Caught Issues:**
-  - **SQLite Lock-Upgrade Deadlock:** Under the 20-request parallel booking concurrency test, the initial `findUnique`-then-`updateMany` transaction order caused `SQLITE_BUSY` / Prisma `P2028` timeouts on queued writers. Reordered the transaction to execute the conditional `updateMany` write first, increased `maxWait`/`timeout`, enabled WAL mode, and set `connection_limit=1` so all 20 parallel requests resolved deterministically (5 succeeded, 15 received `409`).
-  - **Port Collision & Dev Proxy:** Local port `4000` collided with an active local process during browser verification, so backend config and Vite proxy were switched to port `4001`.
-  - **Frontend Build & Asset Verification:** Fixed React 19 `JSX.Element` and `ImportMeta.env` TypeScript errors during `tsc -b`, and added an inline SVG favicon after headless browser inspection flagged 404 console errors.
-- **Reflection:** Driving the AI through small TDD slices made every generated module straightforward to inspect and test. The concurrency test in particular proved essential because it surfaced a real database locking edge case that static code review alone would have missed.
+- **AI Tool Used:** Antigravity IDE (AI coding assistant).
+
+- **Contribution Split (~70% My Engineering & Review / ~30% AI Assistance):**
+  - **My Contribution (~70%):** Analysed the assessment specification, defined the layered SOLID architecture (`routes -> controllers -> services -> repositories`), chose the SQLite transaction and UTC data-modeling rules, directed the Red-Green-Refactor TDD order, reviewed and refined every module, verified UI and API behavior locally, and investigated runtime/CI failures.
+  - **AI Assistance (~30%):** Used Antigravity as an accelerator for boilerplate scaffolding, repetitive CRUD/UI wiring, initial test skeletons, OpenAPI setup, and documentation formatting.
+
+- **How I Used It:**
+  - Used Antigravity as a development assistant to explore implementation approaches and speed up repetitive coding tasks.
+  - Took assistance with backend API scaffolding, React + Tailwind component wiring, and Prisma schema/query boilerplate.
+  - Used AI suggestions for debugging, identifying edge cases (such as `0`, negative, non-integer, and capacity-below-booked validations), and standardizing `{ error: { code, message, details } }` error responses.
+  - Consulted AI while investigating SQLite transaction locking during the 20-request parallel booking test (`updateMany`-first write ordering, WAL mode, and `connection_limit=1`) and diagnosing the CI `test.db` path mismatch.
+  - Used AI assistance to expand test coverage (92.30% overall) and structure project documentation.
+
+- **My Contribution and Review:**
+  - Analysed the assessment requirements and mapped every business rule into explicit test cases before implementation.
+  - Made architectural and product decisions based on the spec (UTC event start boundaries, price snapshots on bookings, owner-only single cancellation, and atomic seat updates).
+  - Reviewed and refined AI-assisted implementations, including splitting `tsconfig.build.json` and resolving React 19 TypeScript build issues and port `4000` -> `4001` dev conflicts.
+  - Ran the backend Vitest suite, frontend production build, and live browser flows to validate functionality end-to-end.
+  - Investigated technical issues (SQLite lock-upgrade timeouts and GitHub Actions schema path resolution) and verified fixes through automated tests.
+
+- **Reflection:**
+  I used Antigravity as a development accelerator rather than relying on its suggestions without verification. Keeping AI usage focused on ~30% scaffolding and exploration while owning the requirements analysis, TDD pacing, code review, and debugging reduced repetitive typing without sacrificing engineering rigor. The process strengthened my practical understanding of layered TypeScript architecture, database transactions, concurrency handling, and test-driven development.
