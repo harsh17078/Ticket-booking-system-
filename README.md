@@ -104,23 +104,19 @@ All 6 test suites (31 unit and integration tests) pass with **92.30% statement/l
 
 - **AI Tool Used:** Antigravity IDE (AI coding assistant).
 
-- **Contribution Split (~70% My Engineering & Review / ~30% AI Assistance):**
-  - **My Contribution (~70%):** Analysed the assessment specification, defined the layered SOLID architecture (`routes -> controllers -> services -> repositories`), chose the SQLite transaction and UTC data-modeling rules, directed the Red-Green-Refactor TDD order, reviewed and refined every module, verified UI and API behavior locally, and investigated runtime/CI failures.
-  - **AI Assistance (~30%):** Used Antigravity as an accelerator for boilerplate scaffolding, repetitive CRUD/UI wiring, initial test skeletons, OpenAPI setup, and documentation formatting.
-
 - **How I Used It:**
   - Used Antigravity as a development assistant to explore implementation approaches and speed up repetitive coding tasks.
   - Took assistance with backend API scaffolding, React + Tailwind component wiring, and Prisma schema/query boilerplate.
   - Used AI suggestions for debugging, identifying edge cases (such as `0`, negative, non-integer, and capacity-below-booked validations), and standardizing `{ error: { code, message, details } }` error responses.
   - Consulted AI while investigating SQLite transaction locking during the 20-request parallel booking test (`updateMany`-first write ordering, WAL mode, and `connection_limit=1`) and diagnosing the CI `test.db` path mismatch.
-  - Used AI assistance to expand test coverage (92.30% overall) and structure project documentation.
+  - Used AI assistance to expand test coverage and structure project documentation.
 
 - **My Contribution and Review:**
-  - Analysed the assessment requirements and mapped every business rule into explicit test cases before implementation.
+  - Analysed the assessment requirements, defined the layered SOLID architecture (`routes -> controllers -> services -> repositories`), and mapped every business rule into explicit test cases before implementation.
   - Made architectural and product decisions based on the spec (UTC event start boundaries, price snapshots on bookings, owner-only single cancellation, and atomic seat updates).
   - Reviewed and refined AI-assisted implementations, including splitting `tsconfig.build.json` and resolving React 19 TypeScript build issues and port `4000` -> `4001` dev conflicts.
   - Ran the backend Vitest suite, frontend production build, and live browser flows to validate functionality end-to-end.
   - Investigated technical issues (SQLite lock-upgrade timeouts and GitHub Actions schema path resolution) and verified fixes through automated tests.
 
 - **Reflection:**
-  I used Antigravity as a development accelerator rather than relying on its suggestions without verification. Keeping AI usage focused on ~30% scaffolding and exploration while owning the requirements analysis, TDD pacing, code review, and debugging reduced repetitive typing without sacrificing engineering rigor. The process strengthened my practical understanding of layered TypeScript architecture, database transactions, concurrency handling, and test-driven development.
+  I used Antigravity as a development accelerator rather than relying on its suggestions without verification. Owning the requirements analysis, TDD pacing, code review, and debugging while delegating boilerplate and exploratory suggestions reduced implementation time without sacrificing engineering rigor. The development process strengthened my understanding of layered backend architecture, database transactions, concurrency handling, and test-driven development.
