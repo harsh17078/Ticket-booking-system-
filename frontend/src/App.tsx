@@ -21,7 +21,7 @@ function ProtectedRoute({ children, adminOnly = false }: { children: ReactElemen
 
 function AppRoutes() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen text-zinc-100">
       <Navbar />
       <main>
         <Routes>

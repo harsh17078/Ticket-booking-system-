@@ -41,15 +41,18 @@ export function MyBookingsPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">My Bookings</h1>
-        <p className="text-sm text-slate-500">
-          Review your confirmed tickets and cancel upcoming reservations if needed.
+      <div className="mb-8">
+        <span className="font-mono text-xs uppercase tracking-widest text-amber-400">
+          Pass Wallet
+        </span>
+        <h1 className="mt-1 font-display text-3xl font-bold text-white">My Bookings</h1>
+        <p className="mt-1 text-sm text-zinc-400">
+          Your digital event passes. Confirmed tickets can be cancelled anytime before event start.
         </p>
       </div>
 
       {error && (
-        <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="mb-5 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
           {error}
         </div>
       )}
@@ -57,17 +60,17 @@ export function MyBookingsPage() {
       {loading ? (
         <div className="space-y-4">
           {[1, 2].map((i) => (
-            <div key={i} className="h-32 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+            <div key={i} className="h-36 animate-pulse rounded-3xl border border-white/10 bg-zinc-900/60" />
           ))}
         </div>
       ) : bookings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <Ticket className="mx-auto h-8 w-8 text-slate-400" />
-          <p className="mt-2 text-base font-semibold text-slate-800">No bookings yet</p>
-          <p className="mt-1 text-sm text-slate-500">Head to Events to book your first ticket.</p>
+        <div className="rounded-3xl border border-dashed border-white/15 bg-zinc-900/40 p-12 text-center">
+          <Ticket className="mx-auto h-8 w-8 text-zinc-500" />
+          <p className="mt-2 font-display text-lg font-semibold text-white">No passes yet</p>
+          <p className="mt-1 text-sm text-zinc-400">Head to Events to lock in your first booking.</p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {bookings.map((booking) => {
             const eventStarted = new Date(booking.event.dateTime) <= new Date();
             const canCancel = booking.status === 'confirmed' && !eventStarted;
@@ -75,55 +78,65 @@ export function MyBookingsPage() {
             return (
               <div
                 key={booking.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
+                className="overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/80 shadow-xl"
               >
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="rounded bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
-                      {booking.event.eventCode}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
-                        booking.status === 'confirmed'
-                          ? 'bg-emerald-100 text-emerald-700'
-                          : 'bg-slate-100 text-slate-600'
-                      }`}
-                    >
-                      {booking.status}
-                    </span>
+                <div className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="rounded-md border border-white/10 bg-zinc-950 px-2.5 py-0.5 font-mono text-xs font-semibold text-zinc-300">
+                        {booking.event.eventCode}
+                      </span>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase ${
+                          booking.status === 'confirmed'
+                            ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
+                            : 'border-zinc-700 bg-zinc-800 text-zinc-400'
+                        }`}
+                      >
+                        {booking.status}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display text-xl font-bold text-white">
+                      {booking.event.name}
+                    </h2>
+
+                    <div className="flex flex-wrap gap-4 text-xs text-zinc-400">
+                      <span className="flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-zinc-500" />
+                        {booking.event.venue}
+                      </span>
+                      <span className="flex items-center gap-1.5 font-mono">
+                        <Calendar className="h-3.5 w-3.5 text-zinc-500" />
+                        {new Date(booking.event.dateTime).toLocaleString()}
+                      </span>
+                    </div>
                   </div>
 
-                  <h2 className="text-lg font-bold text-slate-900">{booking.event.name}</h2>
-
-                  <div className="flex flex-wrap gap-4 text-sm text-slate-600">
-                    <span className="flex items-center gap-1">
-                      <MapPin className="h-4 w-4 text-slate-400" />
-                      {booking.event.venue}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Calendar className="h-4 w-4 text-slate-400" />
-                      {new Date(booking.event.dateTime).toLocaleString()}
-                    </span>
+                  <div className="text-left sm:text-right">
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                      Locked Total
+                    </p>
+                    <p className="font-mono text-2xl font-bold text-amber-400">
+                      ₹{booking.totalPrice.toFixed(2)}
+                    </p>
+                    <p className="font-mono text-xs text-zinc-400">
+                      {booking.tickets} × ₹{booking.pricePerTicket.toFixed(2)}
+                    </p>
                   </div>
-
-                  <p className="text-xs text-slate-500">
-                    Booked on {new Date(booking.bookedAt).toLocaleString()} · {booking.tickets}{' '}
-                    ticket{booking.tickets > 1 ? 's' : ''} @ ₹{booking.pricePerTicket.toFixed(2)}
-                  </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
-                  <div className="text-left sm:text-right">
-                    <p className="text-xs text-slate-500">Total Paid</p>
-                    <p className="text-lg font-bold text-slate-900">₹{booking.totalPrice.toFixed(2)}</p>
-                  </div>
-
+                <div className="ticket-perforation flex flex-wrap items-center justify-between gap-3 bg-zinc-950/60 px-6 py-3.5">
+                  <p className="font-mono text-[11px] text-zinc-500">
+                    PASS #{booking.id.slice(0, 8).toUpperCase()} · BOOKED{' '}
+                    {new Date(booking.bookedAt).toLocaleString()}
+                  </p>
                   {canCancel && (
                     <button
                       type="button"
                       disabled={cancellingId === booking.id}
                       onClick={() => handleCancel(booking.id)}
-                      className="rounded-lg border border-rose-300 px-3.5 py-1.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-50"
+                      className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-1.5 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
                     >
                       {cancellingId === booking.id ? 'Cancelling...' : 'Cancel'}
                     </button>
