@@ -63,11 +63,10 @@ The frontend runs on `http://localhost:5173` and proxies `/api` requests to `htt
 
 ### 3. Running Tests & Coverage
 
-Ensure the test database schema is synced first (only needed once or after schema changes):
+Vitest automatically syncs the file-based SQLite test database (`backend/prisma/test.db`) via `tests/globalSetup.ts` before running:
 
 ```bash
 cd backend
-DATABASE_URL="file:./prisma/test.db?connection_limit=1" npx prisma db push --skip-generate
 npm test
 npm run test:coverage
 ```

@@ -21,7 +21,7 @@ jobs:
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - run: npx prisma generate
-      - run: DATABASE_URL="file:./prisma/test.db?connection_limit=1" npx prisma db push --skip-generate
+      - run: DATABASE_URL="file:./test.db?connection_limit=1" npx prisma db push --skip-generate
       - run: npm run build
       - run: npm test
 

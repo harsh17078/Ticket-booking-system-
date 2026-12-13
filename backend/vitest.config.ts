@@ -6,6 +6,7 @@ export default defineConfig({
     globals: true,
     testTimeout: 15000,
     fileParallelism: false,
+    globalSetup: ['./tests/globalSetup.ts'],
     setupFiles: ['./tests/setup.ts'],
     coverage: {
       provider: 'v8',

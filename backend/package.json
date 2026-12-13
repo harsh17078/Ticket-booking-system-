@@ -5,7 +5,7 @@
   "description": "REST API for the Event Ticket Booking System",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
     "seed": "tsx src/seed.ts",
     "test": "vitest run",
